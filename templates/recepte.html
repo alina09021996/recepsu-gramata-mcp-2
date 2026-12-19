@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ recepte.nosaukums }} — Recepšu grāmata{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('saraksts') }}" style="color: var(--accent);">← Atpakaļ uz sarakstu</a></p>
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+      <div>
+        <span class="badge">{{ recepte.kategorija }}</span>
+        <h1 style="margin: 8px 0 4px;">{{ recepte.nosaukums }}</h1>
+        <p class="meta">Gatavošanas laiks: {{ recepte.laiks_min }} min · Pamatā: {{ recepte.porcijas }} porcijas</p>
+      </div>
+      <a class="btn btn-sec" href="{{ url_for('rediget', recepte_id=recepte.id) }}">Rediģēt</a>
+    </div>
+
+    <h3>Apraksts</h3>
+    <p>{{ recepte.apraksts }}</p>
+
+    <h3>Sastāvdaļu pārrēķins pēc porciju skaita</h3>
+    <form method="get" action="{{ url_for('receptes_skats', recepte_id=recepte.id) }}" style="display:flex; gap:10px; max-width:360px; margin-bottom:12px;">
+      <input type="number" name="porcijas" value="{{ merka_porcijas }}" min="1" step="1" aria-label="Porciju skaits">
+      <button class="btn" type="submit">Pārrēķināt</button>
+    </form>
+    {% if porciju_kluda %}
+      <div class="err-box">{{ porciju_kluda }}</div>
+    {% endif %}
+
+    <h3>Sastāvdaļas ({{ merka_porcijas }} porcijām)</h3>
+    <table>
+      <thead>
+        <tr><th>Sastāvdaļa</th><th>Daudzums</th><th>Mērvienība</th></tr>
+      </thead>
+      <tbody>
+        {% for s in sastavdalas %}
+          <tr>
+            <td>{{ s.nosaukums }}</td>
+            <td>{{ s.daudzums|daudzums }}</td>
+            <td>{{ s.mervieniba }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
