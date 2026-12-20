@@ -19,3 +19,9 @@ Tīmekļa lietotne recepšu pārvaldībai ar PostgreSQL datubāzi un lasīšanas
    python db.py
    python app.py
    ```
+
+ ## Dokumentācija un ekrānuzņēmumi
+- [Tehniskais apraksts](docs/TEHNISKAIS_APRAKSTS.md)
+- [Lietotāja pamācība](docs/LIETOTAJA_PAMACIBA.md)
+- [Izmantotās uzvednes](uzvednes.md)
+- [MCP pārbaudes ekrānuzņēmumi](docs_ekranuznemumi/)
